@@ -9,6 +9,59 @@ import {
 import dayjs from "dayjs";
 import NextPostNavigation from "@/components/NextPostNavigation";
 import Footer from "@/components/Footer";
+import { Metadata } from "next";
+
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
+  const postData = await getSingleBlogPost(params.slug);
+  if (!postData) {
+    return{
+      title: "Blog post not found",
+    }
+  }
+
+  const {post, markdown} = postData;
+
+  // Extract first 160 characters of content as description
+  const plainText = markdown
+    .replace(/#{1,6}\s/g, '') // Remove headers
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links
+    .replace(/[*_~`]/g, '') // Remove formatting
+    .replace(/\n+/g, ' ') // Replace newlines with spaces
+    .trim();
+  
+  const description = plainText.substring(0, 160) + (plainText.length > 160 ? '...' : '');
+  
+  const url = `https://anglilian.com/blog/${params.slug}`;
+  const title = post.title;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: 'Ang Li-Lian - Portfolio',
+      type: 'article',
+      publishedTime: post.date,
+      authors: ['Ang Li-Lian'],
+      // images: [
+      //   {
+      //     url: '/images/me.jpg', // Use your default image
+      //     width: 1200,
+      //     height: 630,
+      //     alt: title,
+      //   },
+      // ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/images/me.jpg'],
+    },
+  };
+}
 
 type PostPageProps = {
   params: { slug: string };
