@@ -18,17 +18,13 @@ const ProjectContent = () => {
     <div>
       <ProjectHeader metadata={metadata} />
       <section className="project-section">
-        <YouTubeEmbed
-          videoId="78QjbJLJU94"
-          title="Seek the Treasure (Creatica Hackathon 2020)"
-        />
         <p>
           I love stories. I love how engaging and impactful it is to experience
           a story as if you lived it. Books, poetry, videos and podcasts are
           amazing media, but games are one of the most powerful ways to engage
           with your audience. It has been a dream of mine to build a game and to
-          be honest it always looked extremely difficult. So, with this
-          hackathon I wanted to challenge myself.
+          be honest it always looked extremely difficult. So, with <a href="https://devpost.com/software/seek-the-treasure">this hackathon </a>
+          I wanted to challenge myself.
         </p>
         <p>
           This was my first time using PyGame and my first time designing a
@@ -37,6 +33,10 @@ const ProjectContent = () => {
           game level.
         </p>
         <p>48 hours of coding later. Here&apos;s how far I got.</p>
+        <YouTubeEmbed
+          videoId="78QjbJLJU94"
+          title="Seek the Treasure (Creatica Hackathon 2020)"
+        />
         <ImageWithCaption
           src="/images/projects/seek-the-treasure/lovelace.gif"
           alt="Hand-drawn character design and animation based on Ada Lovelace."

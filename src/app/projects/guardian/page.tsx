@@ -42,7 +42,7 @@ const ProjectContent = () => {
           This was the third hackathon I&apos;d ever attended! I signed up
           hoping to immerse myself in over 48 hours of learning, of trying and
           failing, of simply making - little did I know that the project would
-          be awarded <b>First Place</b>.
+          be awarded <a href="https://devpost.com/software/guardian-gp83ix"><b>First Place</b></a>.
         </p>
         <p>
           Our team met for the first time once the hackathon started and we
