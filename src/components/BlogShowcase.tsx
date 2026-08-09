@@ -2,7 +2,7 @@ import { getBlogPostsBySlugs } from "@/constants/notion-service";
 import BlogCard from "./BlogCard";
 
 const FEATURED_POST_SLUGS = [
-  "ai-safety-needs-more-public-facing-advocacy",
+  "we-need-more-local-ai-safety-hubs",
   "i-wrote-3000-words-a-day-for-35-days",
   "i-got-my-blue-belt-and-i-cant-stop-smiling",
 ];
