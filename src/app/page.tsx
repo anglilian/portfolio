@@ -5,6 +5,9 @@ import BlogShowcase from "@/components/BlogShowcase";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 
+// Refresh from Notion hourly so Featured tag changes show without a deploy
+export const revalidate = 3600; // seconds
+
 export default function Home() {
   return (
     <div className="flex flex-col flex-grow justify-center items-center overflow-hidden space-y-4">

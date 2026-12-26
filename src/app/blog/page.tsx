@@ -1,23 +1,13 @@
 // src/app/blog/page.tsx
 import BlogCard from "@/components/BlogCard";
 import Footer from "@/components/Footer";
-import { FEATURED_POST_SLUGS } from "@/constants/featuredPosts";
+import { pickFeatured } from "@/constants/featuredPosts";
 import { getPublishedBlogPosts } from "@/constants/notion-service";
 import { NotionPost } from "@/types/blogs";
 import dayjs from "dayjs";
 
 // This enables ISR - page will be revalidated every hour
 export const revalidate = 3600; // seconds
-
-// "Start here" shows posts tagged "Featured" in Notion. Until any post has
-// that tag, it falls back to the posts featured on the home page.
-function pickFeatured(posts: NotionPost[]): NotionPost[] {
-  const tagged = posts.filter((post) => post.tags.includes("Featured"));
-  if (tagged.length > 0) return tagged;
-  return FEATURED_POST_SLUGS.map((slug) =>
-    posts.find((post) => post.slug === slug)
-  ).filter((post): post is NotionPost => !!post);
-}
 
 export default async function Blog() {
   const posts: NotionPost[] = await getPublishedBlogPosts();
