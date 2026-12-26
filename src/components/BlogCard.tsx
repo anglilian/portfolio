@@ -37,7 +37,7 @@ const BlogCard: FunctionComponent<BlogCardProps> = ({ post }) => {
               className="inline-block my-0 ml-1.5 align-[-1px]"
             />
           )}
-          {isExternal && (
+          {isExternal && !isBlueDot && (
             <span className="ml-1 text-xs text-gray-500">↗</span>
           )}
         </p>
