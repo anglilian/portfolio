@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "postbuild": "upload-notion-images-to-cloudinary"
+    "postbuild": "node scripts/upload-notion-images.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.5.2",
