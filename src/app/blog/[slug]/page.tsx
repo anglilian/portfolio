@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import {
@@ -89,6 +89,11 @@ export default async function PostPage({ params }: PostPageProps) {
   }
 
   let { markdown, post } = postData;
+
+  // Posts with an external link live elsewhere, so send readers to the original
+  if (post.externalLink) {
+    redirect(post.externalLink);
+  }
 
   // Format the date
   const formattedDate = dayjs(post.date).format("MMM D, YYYY");

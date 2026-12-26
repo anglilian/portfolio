@@ -17,11 +17,18 @@ export default async function NextPostNavigation({
 
   if (!randomPost) return null;
 
+  // Posts hosted elsewhere have no content on this site, so link straight out
+  const href = randomPost.externalLink || `/blog/${randomPost.slug}`;
+  const isExternal = !!randomPost.externalLink;
+
   return (
     <div className="max-w-prose w-full flex justify-end items-center space-x-2 text-sm mt-8">
       <Link
-        href={`/blog/${randomPost.slug}`}
+        href={href}
         className="flex items-center space-x-2"
+        prefetch={!isExternal}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
       >
         <span>{randomPost.title}</span>
       </Link>
