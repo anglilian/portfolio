@@ -4,6 +4,7 @@ export type NotionPost = {
   title: string;
   date: string;
   externalLink?: string;
+  tags: string[];
 };
 
 export type PostPage = {

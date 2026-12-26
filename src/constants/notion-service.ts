@@ -83,6 +83,10 @@ function pageToPostTransformer(page: any): NotionPost {
     title: page.properties?.Name?.title?.[0]?.plain_text || 'Untitled',
     date: page.properties?.Created?.formula?.date?.start || new Date().toISOString(),
     externalLink: page.properties?.["External URL"]?.url || undefined,
+    tags:
+      page.properties?.Tags?.multi_select?.map(
+        (tag: { name: string }) => tag.name
+      ) || [],
   };
 }
 
