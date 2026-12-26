@@ -31,7 +31,6 @@ const BlogCard: FunctionComponent<BlogCardProps> = ({ post }) => {
             <Image
               src="/images/logos/bluedot.png"
               alt="BlueDot"
-              title="Written for BlueDot Impact"
               width={14}
               height={14}
               className="inline-block my-0 ml-1.5 align-[-1px]"
