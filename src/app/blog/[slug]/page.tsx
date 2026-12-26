@@ -12,7 +12,8 @@ import Footer from "@/components/Footer";
 import { Metadata } from "next";
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
-  const postData = await getSingleBlogPost(params.slug);
+  const { slug } = await params;
+  const postData = await getSingleBlogPost(slug);
   if (!postData) {
     return{
       title: "Blog post not found",
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   
   const description = plainText.substring(0, 160) + (plainText.length > 160 ? '...' : '');
   
-  const url = `https://anglilian.com/blog/${params.slug}`;
+  const url = `https://anglilian.com/blog/${slug}`;
   const title = post.title;
 
   return {
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 }
 
 type PostPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 // Add these static generation functions
@@ -80,7 +81,8 @@ export async function generateStaticParams() {
 export const revalidate = false;
 
 export default async function PostPage({ params }: PostPageProps) {
-  const postData = await getSingleBlogPost(params.slug);
+  const { slug } = await params;
+  const postData = await getSingleBlogPost(slug);
 
   if (!postData) {
     notFound(); // Automatically show a 404 page if the post is not found
@@ -100,7 +102,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <h1>{post.title}</h1>
             <Markdown {...markdownOptions}>{markdown}</Markdown>
           </article>
-          <NextPostNavigation currentSlug={params.slug} />
+          <NextPostNavigation currentSlug={slug} />
         </div>
       </main>
       <Footer />

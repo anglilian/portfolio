@@ -1,4 +1,5 @@
 // lib/notion.ts
+import { cache } from "react";
 import { Client } from "@notionhq/client";
 import { NotionToMarkdown } from "notion-to-md";
 import { NotionPost, PostPage } from "@/types/blogs";
@@ -85,7 +86,8 @@ function pageToPostTransformer(page: any): NotionPost {
   };
 }
 
-export async function getSingleBlogPost(
+// Cached so the page and its metadata share one Notion fetch per build render
+export const getSingleBlogPost = cache(async function getSingleBlogPost(
   slug: string
 ): Promise<PostPage | null> {
   const database = process.env.NOTION_DATABASE_ID ?? "";
@@ -118,7 +120,7 @@ export async function getSingleBlogPost(
     post,
     markdown: markdown || '',
   };
-}
+});
 
 export async function getPublishedBlogPosts(): Promise<NotionPost[]> {
   const database = process.env.NOTION_DATABASE_ID ?? "";
