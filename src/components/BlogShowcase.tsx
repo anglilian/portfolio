@@ -1,11 +1,7 @@
 import { getBlogPostsBySlugs } from "@/constants/notion-service";
 import BlogCard from "./BlogCard";
+import { FEATURED_POST_SLUGS } from "@/constants/featuredPosts";
 
-const FEATURED_POST_SLUGS = [
-  "we-need-more-local-ai-safety-hubs",
-  "i-wrote-3000-words-a-day-for-35-days",
-  "i-got-my-blue-belt-and-i-cant-stop-smiling",
-];
 
 export default async function BlogShowcase() {
   const posts = await getBlogPostsBySlugs(FEATURED_POST_SLUGS);
