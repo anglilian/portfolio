@@ -22,8 +22,16 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
   const {post, markdown} = postData;
 
+  // Link previews use the first image in the post. No image, no preview image.
+  // Notion's own file links expire within an hour, so skip those: the image
+  // only counts once the post-build step has moved it to Cloudinary.
+  const firstImage = markdown.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)/)?.[1];
+  const previewImage =
+    firstImage && !firstImage.includes("amazonaws.com") ? firstImage : undefined;
+
   // Extract first 160 characters of content as description
   const plainText = markdown
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '') // Remove images
     .replace(/#{1,6}\s/g, '') // Remove headers
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links
     .replace(/[*_~`]/g, '') // Remove formatting
@@ -46,20 +54,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
       type: 'article',
       publishedTime: post.date,
       authors: ['Ang Li-Lian'],
-      // images: [
-      //   {
-      //     url: '/images/me.jpg', // Use your default image
-      //     width: 1200,
-      //     height: 630,
-      //     alt: title,
-      //   },
-      // ],
+      images: previewImage ? [{ url: previewImage, alt: title }] : undefined,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: previewImage ? 'summary_large_image' : 'summary',
       title,
       description,
-      images: ['/images/me.jpg'],
+      images: previewImage ? [previewImage] : undefined,
     },
   };
 }
